@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logo from '../assets/Logo.png'
 import ContactForm from '../components/ContactForm'
 import { Button, FeaturedService, Icon, PageShell, SectionHeading } from '../components/SiteChrome'
 import { faqs, methodSteps, serviceGroups } from '../data/siteContent'
@@ -114,6 +115,11 @@ export default function HomePage() {
               <div><span className="detail-icon"><Icon name="shield" /></span><span><small>Une approche ciblée</small><strong>Selon votre situation</strong></span></div>
               <div><span className="detail-icon"><Icon name="check" /></span><span><small>Un accompagnement clair</small><strong>De l’inspection au suivi</strong></span></div>
             </div>
+            <a className="contact-phone" href="tel:+15149724387">
+              <span>Appelez-nous</span>
+              <strong>514 972 4387</strong>
+            </a>
+            <img className="contact-section-logo" src={logo} alt="Galex Gestion parasitaire" />
           </div>
           <ContactForm estimation />
         </div>
