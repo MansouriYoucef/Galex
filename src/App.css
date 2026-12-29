@@ -20,6 +20,7 @@
 .nav-inner { height: 82px; display: flex; justify-content: space-between; align-items: center; }
 .brand { color: var(--forest); display: inline-flex; gap: 10px; align-items: center; font-size: 17px; font-weight: 700; line-height: 1.05; letter-spacing: -.5px; text-decoration: none; }
 .brand > span:last-child > span { display: block; font-weight: 400; font-size: 13px; letter-spacing: .3px; }
+.brand-logo { display: block; width: 86px; height: 76px; object-fit: contain; background: #fff; }
 .brand-mark { width: 35px; height: 35px; color: var(--forest); display: grid; place-items: center; border: 1px solid #91aa9c; border-radius: 50%; }
 .brand-mark .icon { width: 20px; }
 .nav-links { display: flex; align-items: center; gap: 31px; }

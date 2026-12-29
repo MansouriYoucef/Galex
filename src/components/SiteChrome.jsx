@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import logo from '../assets/Logo.png'
 
 export function Icon({ name }) {
   const paths = {
@@ -34,8 +35,7 @@ export function SectionHeading({ eyebrow, title, description, centered = false }
 function Brand({ footer = false }) {
   return (
     <a className={`brand ${footer ? 'footer-brand' : ''}`} href="/">
-      <span className="brand-mark"><Icon name="shield" /></span>
-      <span>GALEX<span>GESTION PARASITAIRE</span></span>
+      <img className="brand-logo" src={logo} alt="Galex Gestion parasitaire" />
     </a>
   )
 }

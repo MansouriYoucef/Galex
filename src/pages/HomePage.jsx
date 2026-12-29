@@ -107,15 +107,15 @@ export default function HomePage() {
       <section className="contact-section" id="contact">
         <div className="container contact-grid">
           <div className="contact-copy">
-            <span className="eyebrow eyebrow-light">Parlons de votre situation</span>
-            <h2>Un espace serein,<br /><em>ça commence ici.</em></h2>
-            <p>Décrivez-nous les signes observés et le type de bâtiment. Ces informations nous aideront à mieux comprendre votre demande.</p>
+            <span className="eyebrow eyebrow-light">Estimation et soumission</span>
+            <h2>Parlons de votre situation,<br /><em>sans engagement.</em></h2>
+            <p>Indiquez le problème, la surface et vos coordonnées pour préparer votre demande de soumission.</p>
             <div className="contact-details">
               <div><span className="detail-icon"><Icon name="shield" /></span><span><small>Une approche ciblée</small><strong>Selon votre situation</strong></span></div>
               <div><span className="detail-icon"><Icon name="check" /></span><span><small>Un accompagnement clair</small><strong>De l’inspection au suivi</strong></span></div>
             </div>
           </div>
-          <ContactForm />
+          <ContactForm estimation />
         </div>
       </section>
     </PageShell>

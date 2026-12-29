@@ -1,8 +1,54 @@
-const pestPhotos = Object.entries(
-  import.meta.glob('../assets/*.jfif', { eager: true, query: '?url', import: 'default' }),
-)
+const sortedPhotos = (photos, descriptions) => Object.entries(photos)
   .sort(([first], [second]) => first.localeCompare(second, 'fr', { numeric: true }))
-  .map(([, src]) => ({ src }))
+  .map(([, src], index) => ({ src, alt: descriptions[index] }))
+
+const animalPhotos = sortedPhotos(
+  import.meta.glob('../assets/animaux/*.jfif', { eager: true, query: '?url', import: 'default' }),
+  [
+    'Souris près d’une boîte d’appât',
+    'Raton laveur dans un jardin',
+    'Marmotte dans l’herbe',
+    'Moufette dans un jardin',
+    'Rats et souris sur fond clair',
+  ],
+)
+const insectPhotos = sortedPhotos(
+  import.meta.glob('../assets/insect/*.jfif', { eager: true, query: '?url', import: 'default' }),
+  [
+    'Mouches sur fond clair',
+    'Fourmis sur fond clair',
+    'Araignée et centipède',
+    'Punaise de lit sur un tissu',
+    'Coquerelle sur fond clair',
+  ],
+)
+const productPhotos = sortedPhotos(
+  import.meta.glob('../assets/pdoduit/*.jfif', { eager: true, query: '?url', import: 'default' }),
+  [
+    'Traitement à la vapeur d’un matelas',
+    'Boîte d’appât pour rongeurs',
+    'Technicien appliquant un traitement contre les nuisibles',
+    'Application d’un produit dans une cuisine',
+    'Station d’appât contre les fourmis',
+    'Produit de traitement contre les nuisibles',
+  ],
+)
+
+const servicePhotos = {
+  rongeurs: [animalPhotos[0], animalPhotos[4], animalPhotos[4], productPhotos[1]],
+  insectes: [
+    insectPhotos[1],
+    insectPhotos[3],
+    insectPhotos[4],
+    productPhotos[2],
+    insectPhotos[2],
+    productPhotos[0],
+    insectPhotos[0],
+    productPhotos[3],
+  ],
+  'animaux-nuisibles': [animalPhotos[2], animalPhotos[1], animalPhotos[3]],
+  'inspection-prevention': [productPhotos[4], productPhotos[5]],
+}
 
 export const serviceGroups = [
   {
@@ -54,18 +100,12 @@ export const serviceGroups = [
       { title: 'Conseils pour votre bâtiment', text: 'Des recommandations concrètes peuvent porter sur le rangement, l’humidité, les denrées et la fermeture des accès.' },
     ],
   },
-].map((group, groupIndex, groups) => {
-  const imageOffset = groups
-    .slice(0, groupIndex)
-    .reduce((total, previousGroup) => total + previousGroup.services.length, 0)
-
+].map((group) => {
   return {
     ...group,
     services: group.services.map((service, index) => ({
       ...service,
-      image: pestPhotos[imageOffset + index]
-        ? { ...pestPhotos[imageOffset + index], alt: `${service.title} — Galex Gestion Parasitaire` }
-        : undefined,
+      image: servicePhotos[group.id][index],
     })),
   }
 })
