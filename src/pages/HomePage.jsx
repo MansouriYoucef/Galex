@@ -20,26 +20,22 @@ export default function HomePage() {
               <Button href="#contact">Parler à un expert <Icon name="arrow" /></Button>
               <a className="text-link light-link" href="/methode">Découvrir notre méthode <Icon name="arrow" /></a>
             </div>
-            <div className="trust-row">
-              <span className="trust-emblem"><Icon name="check" /></span>
-              <div><strong>Une approche précise</strong><small>Écoute, inspection et suivi</small></div>
-            </div>
           </div>
           <div className="hero-visual">
             <div className="hero-photo">
               <img src={serviceGroups[0].services[0].image?.src} alt={serviceGroups[0].services[0].image?.alt ?? 'Gestion parasitaire Galex'} />
+              <div className="leaf-stamp">Soin<br /><b>+</b> précision</div>
             </div>
-            <div className="floating-card">
-              <span className="floating-icon"><Icon name="shield" /></span>
-              <div><strong>Solutions<br />sur mesure</strong><small>Adaptées à votre situation</small></div>
-              <span className="floating-check"><Icon name="check" /></span>
-            </div>
-            <div className="leaf-stamp">Soin<br /><b>+</b> précision</div>
           </div>
         </div>
         <div className="hero-bottom container">
           <span>Nos domaines d’intervention</span>
-          <div className="partner-names"><b>Rongeurs</b><b>Insectes</b><b>Animaux nuisibles</b><b>Prévention</b></div>
+          <nav className="partner-names" aria-label="Domaines d’intervention">
+            <a href="/services#rongeurs">Rongeurs</a>
+            <a href="/services#insectes">Insectes</a>
+            <a href="/services#animaux-nuisibles">Animaux nuisibles</a>
+            <a href="/services#inspection-prevention">Prévention</a>
+          </nav>
         </div>
       </section>
 

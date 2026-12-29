@@ -53,12 +53,6 @@ export function SiteHeader({ home = false }) {
 
   return (
     <>
-      <div className="topbar">
-        <div className="container topbar-inner">
-          <span><span className="status-dot" /> Gestion parasitaire résidentielle & commerciale</span>
-          <a href={contactHref}>Parlons de votre situation <Icon name="arrow" /></a>
-        </div>
-      </div>
       <header className="navbar">
         <div className="container nav-inner">
           <Brand />
