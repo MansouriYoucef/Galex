@@ -89,7 +89,10 @@ function SiteFooter({ home = false }) {
   return (
     <footer className="footer">
       <div className="container footer-main">
-        <Brand footer />
+        <div className="footer-contact">
+          <a className="footer-phone" href="tel:+15149724387">514 972 4387</a>
+          <Brand footer />
+        </div>
         <p>La maîtrise des nuisibles.<br />La tranquillité retrouvée.</p>
         <nav className="footer-links" aria-label="Navigation de pied de page">
           <a href="/services">Services</a>
