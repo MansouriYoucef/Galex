@@ -1,3 +1,5 @@
+import mulotPhoto from '../assets/animaux/20.jpg'
+
 const sortedPhotos = (photos, descriptions) => Object.entries(photos)
   .sort(([first], [second]) => first.localeCompare(second, 'fr', { numeric: true }))
   .map(([, src], index) => ({ src, alt: descriptions[index] }))
@@ -35,7 +37,7 @@ const productPhotos = sortedPhotos(
 )
 
 const servicePhotos = {
-  rongeurs: [animalPhotos[0], animalPhotos[4], animalPhotos[4], productPhotos[1]],
+  rongeurs: [animalPhotos[0], animalPhotos[4], { src: mulotPhoto, alt: 'Mulot dans son environnement' }, productPhotos[1]],
   insectes: [
     insectPhotos[1],
     insectPhotos[3],

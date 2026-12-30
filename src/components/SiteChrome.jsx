@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import logo from '../assets/Logo.png'
 
 export function Icon({ name }) {
@@ -53,6 +53,22 @@ export function SiteHeader({ home = false }) {
 
   return (
     <>
+      <div className="top-ribbon">
+        <div className="container top-ribbon-inner">
+          <div className="top-ribbon-contact">
+            <a href="tel:+15149724387">514 972 4387</a>
+            <a href="mailto:Galextermination@gmail.com">Galextermination@gmail.com</a>
+          </div>
+          <div className="ticker">
+            <div className="ticker-track" aria-hidden="true">
+              <span>Gestion résidentielle et commerciale · Rongeurs, insectes et animaux nuisibles · Inspection, intervention et prévention · Soumission sans engagement</span>
+              <span>Gestion résidentielle et commerciale · Rongeurs, insectes et animaux nuisibles · Inspection, intervention et prévention · Soumission sans engagement</span>
+              <span>Gestion résidentielle et commerciale · Rongeurs, insectes et animaux nuisibles · Inspection, intervention et prévention · Soumission sans engagement</span>
+            </div>
+            <span className="sr-only">Gestion résidentielle et commerciale. Rongeurs, insectes et animaux nuisibles. Inspection, intervention et prévention. Soumission sans engagement.</span>
+          </div>
+        </div>
+      </div>
       <header className="navbar">
         <div className="container nav-inner">
           <Brand />
@@ -120,20 +136,125 @@ export function PageShell({ children, home = false }) {
 }
 
 export function FeaturedService({ group }) {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    if (dialogOpen) dialogRef.current?.showModal()
+  }, [dialogOpen])
+
+  const openDialog = () => setDialogOpen(true)
+
   return (
-    <article className={`featured-service ${group.tone}`}>
-      <a className="featured-service-image" href={`/services#${group.id}`} aria-label={`Découvrir nos services ${group.title}`}>
-        <img src={group.services[0].image?.src} alt={`${group.title} — Galex Gestion Parasitaire`} loading="lazy" />
-        <span className="image-index">{String(group.services.length).padStart(2, '0')} solutions</span>
-      </a>
-      <div className="featured-service-copy">
-        <span className="eyebrow">Expertise Galex</span>
-        <h3>{group.title}</h3>
-        <p>{group.intro}</p>
-        <span className="featured-service-list">{group.services.map((service) => service.title).join(' · ')}</span>
-        <a href={`/services#${group.id}`} className="card-link">Découvrir nos services <Icon name="arrow" /></a>
-      </div>
-    </article>
+    <>
+      <article
+        className={`featured-service ${group.tone}`}
+        role="button"
+        tabIndex={0}
+        aria-haspopup="dialog"
+        onClick={openDialog}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            openDialog()
+          }
+        }}
+      >
+        <div className="featured-service-image">
+          <img src={group.services[0].image?.src} alt={`${group.title} — Galex Gestion Parasitaire`} loading="lazy" />
+          <span className="image-index">{String(group.services.length).padStart(2, '0')} solutions</span>
+        </div>
+        <div className="featured-service-copy">
+          <span className="eyebrow">Expertise Galex</span>
+          <h3>{group.title}</h3>
+          <p>{group.intro}</p>
+          <span className="featured-service-list">{group.services.map((service) => service.title).join(' · ')}</span>
+          <span className="card-link">Voir les détails <Icon name="arrow" /></span>
+        </div>
+      </article>
+      {dialogOpen && (
+        <dialog
+          className="service-dialog"
+          ref={dialogRef}
+          aria-labelledby={`service-dialog-title-${group.id}`}
+          onClick={(event) => {
+            if (event.target === dialogRef.current) dialogRef.current.close()
+          }}
+          onClose={() => setDialogOpen(false)}
+        >
+          <button className="service-dialog-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Fermer">
+            <Icon name="close" />
+          </button>
+          <div className="service-dialog-image">
+            <img src={group.services[0].image?.src} alt={group.services[0].image?.alt ?? group.title} />
+          </div>
+          <div className="service-dialog-copy">
+            <span className="eyebrow">Expertise Galex</span>
+            <h2 id={`service-dialog-title-${group.id}`}>{group.title}</h2>
+            <p>{group.intro}</p>
+            <ul>{group.services.map((service) => <li key={service.title}>{service.title}</li>)}</ul>
+            <a className="button button-primary" href={`/services#${group.id}`}>Découvrir les services <Icon name="arrow" /></a>
+          </div>
+        </dialog>
+      )}
+    </>
+  )
+}
+
+function ServiceDetailCard({ group, service }) {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const dialogRef = useRef(null)
+  const dialogTitleId = `service-dialog-title-${group.id}-${service.title.replace(/\s+/g, '-')}`
+
+  useEffect(() => {
+    if (dialogOpen) dialogRef.current?.showModal()
+  }, [dialogOpen])
+
+  return (
+    <>
+      <button
+        className="service-detail-card"
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setDialogOpen(true)}
+      >
+        <span className="service-detail-copy">
+          <span className="service-detail-title">{service.title}</span>
+          <span className="service-detail-description">{service.text}</span>
+          <span className="card-link">Voir les détails <Icon name="arrow" /></span>
+        </span>
+        <span className="service-detail-image">
+          <img src={service.image?.src} alt={service.image?.alt ?? service.title} loading="lazy" />
+          <span>{group.title}</span>
+        </span>
+      </button>
+      {dialogOpen && (
+        <dialog
+          className="service-dialog"
+          ref={dialogRef}
+          aria-labelledby={dialogTitleId}
+          onClick={(event) => {
+            if (event.target === dialogRef.current) dialogRef.current.close()
+          }}
+          onClose={() => setDialogOpen(false)}
+        >
+          <button className="service-dialog-close" type="button" onClick={() => dialogRef.current?.close()} aria-label="Fermer">
+            <Icon name="close" />
+          </button>
+          <div className="service-dialog-image">
+            <img src={service.image?.src} alt={service.image?.alt ?? service.title} />
+          </div>
+          <div className="service-dialog-copy">
+            <span className="eyebrow">{group.title}</span>
+            <h2 id={dialogTitleId}>{service.title}</h2>
+            <p>{service.text}</p>
+            <a className="button button-primary" href={`/contact?service=${encodeURIComponent(service.title)}`}>
+              Parler de ce problème <Icon name="arrow" />
+            </a>
+          </div>
+        </dialog>
+      )}
+    </>
   )
 }
 
@@ -148,19 +269,7 @@ export function ServiceDetails({ group }) {
         </div>
         <div className="service-detail-grid">
           {group.services.map((service) => (
-            <article className="service-detail-card" key={service.title}>
-              <div className="service-detail-image">
-                <img src={service.image?.src} alt={service.image?.alt ?? service.title} loading="lazy" />
-                <span>{group.title}</span>
-              </div>
-              <div className="service-detail-copy">
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-                <a href={`/contact?service=${encodeURIComponent(service.title)}`} className="card-link">
-                  Parler de ce problème <Icon name="arrow" />
-                </a>
-              </div>
-            </article>
+            <ServiceDetailCard group={group} service={service} key={service.title} />
           ))}
         </div>
       </div>

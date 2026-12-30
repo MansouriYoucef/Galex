@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import homePhoto from '../assets/animaux/19.jfif'
 import ContactForm from '../components/ContactForm'
 import { Button, FeaturedService, Icon, PageShell, SectionHeading } from '../components/SiteChrome'
 import { faqs, methodSteps, serviceGroups } from '../data/siteContent'
@@ -22,7 +23,7 @@ export default function HomePage() {
           </div>
           <div className="hero-visual">
             <div className="hero-photo">
-              <img src={serviceGroups[0].services[0].image?.src} alt={serviceGroups[0].services[0].image?.alt ?? 'Gestion parasitaire Galex'} />
+              <img src={homePhoto} alt="Animal nuisible observé lors d’une inspection Galex" />
               <div className="leaf-stamp">Soin<br /><b>+</b> précision</div>
             </div>
           </div>
