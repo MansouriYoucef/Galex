@@ -87,7 +87,7 @@ export const serviceGroups = [
     intro: 'Évaluer les accès et les risques pour choisir une solution adaptée au bâtiment et à la situation.',
     tone: 'blue',
     services: [
-      { title: 'Écureuils', text: 'Les ouvertures en toiture, soffites et combles sont vérifiés pour localiser les accès et les signes de présence.' },
+      { title: 'Marmotte', text: 'Les terriers, traces et signes d’activité sont vérifiés afin de localiser sa présence et d’évaluer les accès au bâtiment.' },
       { title: 'Ratons laveurs', text: 'Les points d’entrée et les lieux de passage sont évalués avant d’établir les prochaines étapes de façon sécuritaire.' },
       { title: 'Animaux dans le bâtiment', text: 'Chaque situation est évaluée individuellement afin de tenir compte du bâtiment, de l’animal et des règles applicables.' },
     ],
