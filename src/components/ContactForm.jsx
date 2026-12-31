@@ -33,9 +33,23 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...form, website, privacyNoticeAcknowledged }),
       })
-      const result = await response.json()
+      let result
+      try {
+        result = await response.json()
+      } catch (error) {
+        console.error('Submission API returned a non-JSON response.', {
+          status: response.status,
+          error: error instanceof Error ? error.message : String(error),
+        })
+        setSubmitError('Le serveur a répondu de façon inattendue. Réessaie plus tard.')
+        return
+      }
 
       if (!response.ok || !result.ok) {
+        console.error('Submission API rejected the request.', {
+          status: response.status,
+          error: result.error,
+        })
         setSubmitError(result.error || 'La demande n’a pas pu être envoyée. Réessaie.')
         return
       }
@@ -43,9 +57,15 @@ export default function ContactForm() {
       setNotificationWarning(
         result.notifications?.email !== 'sent' || result.notifications?.sms !== 'sent',
       )
+      if (result.notifications?.email !== 'sent' || result.notifications?.sms !== 'sent') {
+        console.warn('Submission was saved, but a notification failed.', result.notifications)
+      }
       setPrivacyNoticeAcknowledged(false)
       setSubmitted(true)
-    } catch {
+    } catch (error) {
+      console.error('Could not reach the submission API.', {
+        error: error instanceof Error ? error.message : String(error),
+      })
       setSubmitError('Une erreur de connexion est survenue. Vérifie ta connexion et réessaie.')
     } finally {
       setIsSubmitting(false)
