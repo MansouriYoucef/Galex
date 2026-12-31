@@ -4,6 +4,7 @@ import ContactPage from './pages/ContactPage'
 import FaqPage from './pages/FaqPage'
 import HomePage from './pages/HomePage'
 import MethodPage from './pages/MethodPage'
+import PrivacyPage from './pages/PrivacyPage'
 import ServicesPage from './pages/ServicesPage'
 
 const pages = {
@@ -13,6 +14,7 @@ const pages = {
   '/a-propos': AboutPage,
   '/faq': FaqPage,
   '/contact': ContactPage,
+  '/confidentialite': PrivacyPage,
 }
 
 export default function App() {

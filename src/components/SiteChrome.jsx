@@ -116,6 +116,7 @@ function SiteFooter({ home = false }) {
           <a href="/methode">Notre méthode</a>
           <a href="/faq">FAQ</a>
           <a href="/contact">Contact</a>
+          <a href="/confidentialite">Confidentialité et cookies</a>
         </nav>
       </div>
       <div className="container footer-bottom">

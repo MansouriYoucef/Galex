@@ -7,6 +7,7 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const [notificationWarning, setNotificationWarning] = useState(false)
+  const [privacyNoticeAcknowledged, setPrivacyNoticeAcknowledged] = useState(false)
   const requestedService = new URLSearchParams(window.location.search).get('service')
   const [form, setForm] = useState({
     name: '',
@@ -30,7 +31,7 @@ export default function ContactForm() {
       const response = await fetch('/api/submissions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, website }),
+        body: JSON.stringify({ ...form, website, privacyNoticeAcknowledged }),
       })
       const result = await response.json()
 
@@ -42,6 +43,7 @@ export default function ContactForm() {
       setNotificationWarning(
         result.notifications?.email !== 'sent' || result.notifications?.sms !== 'sent',
       )
+      setPrivacyNoticeAcknowledged(false)
       setSubmitted(true)
     } catch {
       setSubmitError('Une erreur de connexion est survenue. Vérifie ta connexion et réessaie.')
@@ -96,6 +98,17 @@ export default function ContactForm() {
           </label>
           <label>Parlez-nous de votre situation
             <textarea maxLength={3000} name="message" value={form.message} onChange={updateForm} placeholder="Quelques détails pour nous aider..." rows="4" />
+          </label>
+          <label className="privacy-ack">
+            <input
+              required
+              type="checkbox"
+              checked={privacyNoticeAcknowledged}
+              onChange={(event) => setPrivacyNoticeAcknowledged(event.target.checked)}
+            />
+            <span>
+              J’ai lu l’<a href="/confidentialite" target="_blank" rel="noreferrer">avis de confidentialité</a> concernant l’utilisation de mes renseignements pour traiter ma demande.
+            </span>
           </label>
           <button className="button button-primary submit-button" type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Envoi en cours…' : 'Envoyer ma demande de soumission'}

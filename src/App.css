@@ -332,3 +332,14 @@ h1 em, h2 em { color: var(--accent); font-style: italic; }
 }
 @media (max-width: 480px) { .top-ribbon-contact { justify-content: space-between; gap: 10px; }.top-ribbon-contact a { font-size: 9px; }.hero-actions { align-items: flex-start; flex-direction: column; gap: 20px; }.hero-visual { height: 345px; }.hero-photo { height: 310px; }.leaf-stamp { right: 12px; top: 12px; }.contact-form-card { padding: 25px 20px; }.footer-links { width: 100%; justify-content: space-between; }.partner-names { flex-wrap: wrap; gap: 11px; }.hero h1 { font-size: 48px; } }
 @media (max-width: 560px) { .service-dialog-image { height: clamp(170px, 38vh, 250px); padding: 10px 14px; }.service-dialog-copy { padding: 28px 23px; } }
+
+.contact-form-card .privacy-ack { display: flex; align-items: flex-start; gap: 10px; margin: 20px 0 15px; color: #63756a; font-size: 11px; line-height: 1.6; }
+.contact-form-card .privacy-ack input { flex: 0 0 16px; width: 16px; height: 16px; margin: 2px 0 0; padding: 0; accent-color: var(--forest); }
+.privacy-ack a, .privacy-content a { color: #76512f; text-decoration: underline; text-underline-offset: 3px; }
+.privacy-section { background: var(--cream); padding: 72px 24px 96px; }
+.privacy-content { width: min(820px, 100%); margin: 0 auto; color: var(--ink); }
+.privacy-content h2 { margin: 38px 0 12px; color: var(--forest); font-size: 25px; letter-spacing: -.3px; }
+.privacy-content p { color: var(--muted); font-size: 14px; line-height: 1.8; }
+.privacy-content .privacy-updated { color: #8b7967; font-size: 12px; }
+.privacy-content .privacy-note { margin-top: 40px; padding: 18px 20px; border-left: 3px solid var(--accent); background: #f0e9df; font-size: 12px; }
+@media (max-width: 800px) { .footer-links { flex-wrap: wrap; } }
