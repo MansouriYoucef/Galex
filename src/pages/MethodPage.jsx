@@ -1,5 +1,5 @@
 import { Button, Icon, PageShell } from '../components/SiteChrome'
-import { methodSteps, serviceGroups } from '../data/siteContent'
+import { methodIllustration, methodSteps } from '../data/siteContent'
 
 const commitments = [
   {
@@ -37,7 +37,7 @@ export default function MethodPage() {
       <section className="section method-page-section">
         <div className="container method-page-grid">
           <div className="method-page-visual">
-            <img src={serviceGroups[3].services[0].image?.src} alt="Inspection et prévention — Galex Gestion Parasitaire" loading="lazy" />
+            <img src={methodIllustration.src} alt={methodIllustration.alt} loading="lazy" />
             <div className="method-page-caption">
               <span>Une démarche en quatre étapes</span>
               <strong>Chaque situation commence par une inspection.</strong>

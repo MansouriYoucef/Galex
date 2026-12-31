@@ -1,5 +1,10 @@
 import mulotPhoto from '../assets/animaux/20.jpg'
-import methodPhoto from '../assets/pdoduit/21.jfif'
+import methodImage from '../assets/pdoduit/21.jfif'
+
+export const methodIllustration = {
+  src: methodImage,
+  alt: 'Intervention contre les nuisibles — Galex Gestion Parasitaire',
+}
 
 const sortedPhotos = (photos, descriptions) => Object.entries(photos)
   .sort(([first], [second]) => first.localeCompare(second, 'fr', { numeric: true }))
@@ -50,7 +55,7 @@ const servicePhotos = {
     productPhotos[3],
   ],
   'animaux-nuisibles': [animalPhotos[2], animalPhotos[1], animalPhotos[3]],
-  'inspection-prevention': [{ src: methodPhoto, alt: 'Intervention contre les nuisibles — Galex Gestion Parasitaire' }, productPhotos[5]],
+  'inspection-prevention': [productPhotos[5], productPhotos[4]],
 }
 
 export const serviceGroups = [

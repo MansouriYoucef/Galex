@@ -2,7 +2,7 @@ import { useState } from 'react'
 import homePhoto from '../assets/animaux/19.jfif'
 import ContactForm from '../components/ContactForm'
 import { Button, FeaturedService, Icon, PageShell, SectionHeading } from '../components/SiteChrome'
-import { faqs, methodSteps, serviceGroups } from '../data/siteContent'
+import { faqs, methodIllustration, methodSteps, serviceGroups } from '../data/siteContent'
 
 export default function HomePage() {
   const [openFaq, setOpenFaq] = useState(0)
@@ -56,7 +56,7 @@ export default function HomePage() {
       <section className="section method-section" id="methode">
         <div className="container method-grid">
           <div className="method-image-wrap">
-            <div className="method-image"><img src={serviceGroups[3].services[0].image?.src} alt="Inspection et prévention — Galex Gestion Parasitaire" loading="lazy" /></div>
+            <div className="method-image"><img src={methodIllustration.src} alt={methodIllustration.alt} loading="lazy" /></div>
             <div className="experience-card"><strong>04</strong><span>étapes claires<br />pour avancer</span></div>
           </div>
           <div className="method-copy">
