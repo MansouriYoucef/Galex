@@ -4,6 +4,9 @@ import { Icon } from './SiteChrome'
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [notificationWarning, setNotificationWarning] = useState(false)
   const requestedService = new URLSearchParams(window.location.search).get('service')
   const [form, setForm] = useState({
     name: '',
@@ -12,9 +15,39 @@ export default function ContactForm() {
     service: serviceOptions.includes(requestedService) ? requestedService : '',
     message: '',
   })
+  const [website, setWebsite] = useState('')
 
   const updateForm = (event) => {
     setForm({ ...form, [event.target.name]: event.target.value })
+  }
+
+  const submitForm = async (event) => {
+    event.preventDefault()
+    setIsSubmitting(true)
+    setSubmitError('')
+
+    try {
+      const response = await fetch('/api/submissions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, website }),
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.ok) {
+        setSubmitError(result.error || 'La demande n’a pas pu être envoyée. Réessaie.')
+        return
+      }
+
+      setNotificationWarning(
+        result.notifications?.email !== 'sent' || result.notifications?.sms !== 'sent',
+      )
+      setSubmitted(true)
+    } catch {
+      setSubmitError('Une erreur de connexion est survenue. Vérifie ta connexion et réessaie.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
@@ -23,20 +56,34 @@ export default function ContactForm() {
         <div className="success-message">
           <div className="success-icon"><Icon name="check" /></div>
           <h3>Merci pour votre demande</h3>
-          <p>Le formulaire a été validé dans cette démonstration. Il reste à le relier à une adresse courriel ou à un service d’envoi pour transmettre les demandes.</p>
+          <p>
+            {notificationWarning
+              ? 'Votre demande a été enregistrée, mais une alerte automatique n’a pas pu être confirmée. Pour un suivi immédiat, appelez-nous directement.'
+              : 'Votre demande a bien été transmise. Notre équipe vous contactera dès que possible.'}
+          </p>
           <button className="text-link" onClick={() => setSubmitted(false)}>Revenir au formulaire</button>
         </div>
       ) : (
-        <form onSubmit={(event) => { event.preventDefault(); setSubmitted(true) }}>
+        <form onSubmit={submitForm}>
+          <label className="sr-only" aria-hidden="true">
+            Ne pas remplir ce champ
+            <input
+              tabIndex="-1"
+              autoComplete="off"
+              name="website"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+            />
+          </label>
           <div className="form-header">
             <span>Votre demande de soumission</span>
             <small>Parlez-nous de votre besoin</small>
           </div>
           <div className="form-row">
-            <label>Votre nom<input required autoComplete="name" name="name" value={form.name} onChange={updateForm} placeholder="Prénom et nom" /></label>
-            <label>Téléphone<input required type="tel" autoComplete="tel" name="phone" value={form.phone} onChange={updateForm} placeholder="Votre numéro de téléphone" /></label>
+            <label>Votre nom<input required maxLength={120} autoComplete="name" name="name" value={form.name} onChange={updateForm} placeholder="Prénom et nom" /></label>
+            <label>Téléphone<input required maxLength={40} type="tel" autoComplete="tel" name="phone" value={form.phone} onChange={updateForm} placeholder="Votre numéro de téléphone" /></label>
           </div>
-          <label>Courriel<input required type="email" autoComplete="email" name="email" value={form.email} onChange={updateForm} placeholder="vous@exemple.com" /></label>
+          <label>Courriel<input required maxLength={254} type="email" autoComplete="email" name="email" value={form.email} onChange={updateForm} placeholder="vous@exemple.com" /></label>
           <label>Je cherche de l’aide pour
             <select required name="service" value={form.service} onChange={updateForm}>
               <option value="">Choisir un service</option>
@@ -48,12 +95,17 @@ export default function ContactForm() {
             </select>
           </label>
           <label>Parlez-nous de votre situation
-            <textarea name="message" value={form.message} onChange={updateForm} placeholder="Quelques détails pour nous aider..." rows="4" />
+            <textarea maxLength={3000} name="message" value={form.message} onChange={updateForm} placeholder="Quelques détails pour nous aider..." rows="4" />
           </label>
-          <button className="button button-primary submit-button" type="submit">
-            Envoyer ma demande de soumission <Icon name="arrow" />
+          <button className="button button-primary submit-button" type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Envoi en cours…' : 'Envoyer ma demande de soumission'}
+            {!isSubmitting && <Icon name="arrow" />}
           </button>
-          <small className="form-privacy">Le formulaire de démonstration n’est pas encore relié à un service d’envoi.</small>
+          {submitError ? (
+            <p className="form-error" role="alert">{submitError}</p>
+          ) : (
+            <small className="form-privacy">Vos informations sont utilisées uniquement pour donner suite à cette demande.</small>
+          )}
         </form>
       )}
     </div>
