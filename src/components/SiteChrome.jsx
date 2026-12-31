@@ -56,7 +56,7 @@ export function SiteHeader({ home = false }) {
       <div className="top-ribbon">
         <div className="container top-ribbon-inner">
           <div className="top-ribbon-contact">
-            <a href="tel:+15149724387">514 972 4387</a>
+            <a href="tel:+15149724387">+1 514 972 4387</a>
             <a href="mailto:Galextermination@gmail.com">Galextermination@gmail.com</a>
           </div>
           <div className="ticker">
@@ -106,7 +106,8 @@ function SiteFooter({ home = false }) {
     <footer className="footer">
       <div className="container footer-main">
         <div className="footer-contact">
-          <a className="footer-phone" href="tel:+15149724387">514 972 4387</a>
+          <a className="footer-phone" href="tel:+15149724387">+1 514 972 4387</a>
+          <address className="footer-address">3737, rue Crémazie Est<br />Montréal (QC) H1Z 2K4</address>
           <Brand footer />
         </div>
         <p>La maîtrise des nuisibles.<br />La tranquillité retrouvée.</p>

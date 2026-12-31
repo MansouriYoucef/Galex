@@ -1,4 +1,5 @@
 import mulotPhoto from '../assets/animaux/20.jpg'
+import methodPhoto from '../assets/pdoduit/21.jfif'
 
 const sortedPhotos = (photos, descriptions) => Object.entries(photos)
   .sort(([first], [second]) => first.localeCompare(second, 'fr', { numeric: true }))
@@ -49,7 +50,7 @@ const servicePhotos = {
     productPhotos[3],
   ],
   'animaux-nuisibles': [animalPhotos[2], animalPhotos[1], animalPhotos[3]],
-  'inspection-prevention': [productPhotos[4], productPhotos[5]],
+  'inspection-prevention': [{ src: methodPhoto, alt: 'Intervention contre les nuisibles — Galex Gestion Parasitaire' }, productPhotos[5]],
 }
 
 export const serviceGroups = [
@@ -164,7 +165,7 @@ export const faqs = [
   },
   {
     category: 'Général',
-    question: 'Comment obtenir une estimation ?',
+    question: 'Comment obtenir une soumission ?',
     answer: 'Envoyez une demande en précisant le nuisible suspecté, le type de bâtiment et les signes observés. Les besoins et les prochaines étapes pourront être clarifiés avec vous.',
   },
   {
